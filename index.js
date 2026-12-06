@@ -60,6 +60,7 @@ export default async function activate(ctx) {
   let lastHeartAt = 0
   const pulseTrace = []
   let pulseTraceAt = 0
+  let pulseSmooth = null
   let watchedTitle
   let library = []
   let libraryFresh = false
@@ -129,12 +130,17 @@ export default async function activate(ctx) {
   }
   try {
     ctx.heart.onReading((reading) => {
-      const bpm = Math.round(Number(reading && reading.bpm))
+      const bpm = Number(reading && reading.bpm)
       if (!Number.isFinite(bpm)) return
       const now = Date.now()
       if (now - pulseTraceAt < 1000) return
+      const dt = pulseTraceAt ? Math.min(2, (now - pulseTraceAt) / 1000) : 1
       pulseTraceAt = now
-      pulseTrace.push(bpm)
+      // playhound's Device spark uses the processor's float bpm; the plugin
+      // reading is already rounded, so ease the steps the same 4 s way.
+      if (pulseSmooth == null) pulseSmooth = bpm
+      else pulseSmooth += (bpm - pulseSmooth) * (1 - Math.exp(-dt / 4))
+      pulseTrace.push(pulseSmooth)
       if (pulseTrace.length > 120) pulseTrace.shift()
       paint()
     })
@@ -811,6 +817,7 @@ export default async function activate(ctx) {
     pen.strokeStyle = "#f43f5e"
     pen.lineWidth = 1.5
     pen.lineJoin = "round"
+    pen.lineCap = "round"
     pen.stroke()
     pen.lineTo(x0 + (samples.length - 1) * step, height)
     pen.lineTo(x0, height)
