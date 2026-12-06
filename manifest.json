@@ -1,0 +1,36 @@
+{
+  "id": "neurojack",
+  "name": "NeuroJack",
+  "version": "0.3",
+  "description": "Control playhound's intensity level with your mind. The NeuroJack plugin reads your brainwaves, motion, and heart rate from the NeuroJack Radio app.",
+  "longDescription": "Control playhound's intensity level with your mind. This plugin connects playhound with the [NeuroJack Radio](https://github.com/stnfnk/neurojack-radio) app to read live brainwaves, motion, and heart rate. Use your real-time Focus or Relaxation level to drive playhound's intensity knob.\n\nThis plugin does not detect an orgasm, and it does not fire an edge. This is a personal biofeedback toy, not a medical device.\n\n## Requirements\n\n- The playhound **desktop** app, 2.3.4 or newer (browser version cannot connect)\n- [NeuroJack Radio](https://github.com/stnfnk/neurojack-radio)\n- A Muse headband\n\n## Install\n\nIn playhound, open **Settings → Plugins → Discover → Add from GitHub**, add this repository, and click **Install**. Switch it on. Set it up under **Settings → Plugins → NeuroJack**. Access its panel from the Plugins drawer on the right. To install by hand, download the latest release and drop it on the Plugins page.\n\n## Use\n\nNeuroJack Radio must be running. Put on your headband and ensure good placement and skin contact, power it on, and connect to it in the Radio app. Readings start during warmup and baseline calculation. The panel shows the five brainwave band bars, heart rate, Focus, Relaxation, and Movement. Headband pulse sensing is less reliable, so another heart source is preferred when playhound has one. NeuroJack provides a heart rate to playhound only when it is the last available source.\n\n## Intensity Control\n\n**Enable intensity control** lets Focus or Relaxation control the intensity level within a custom range, from 10% up to playhound's plugin cap. The intensity control switch is duplicated on the plugin panel and on the pop-out. Set the range under **Settings → Plugins → NeuroJack**. **Minimum intensity change per update** sets how far Focus or Relaxation must move before a new intensity is sent. A higher number means less frequent updates. Under **Metric and thresholds**, choose Focus or Relaxation and add gates. Optional gates pause the link until every gate is true. Manual changes to intensity automatically turn NeuroJack control off and leave the knob where it is. An edge pauses NeuroJack control and hands it back when the edge is finished.\n\n## Finish Cards\n\nplayhound's *I came* mark stores a Finish Card for that video moment. The card keeps a novelty score calculated from recorded metrics, as well as a comment field, video thumbnail, timestamp, and the radio data from the time window around the mark. Finish cards are available to other plugins via API. The cards stay on this computer. Nothing is uploaded. The list and Trash Bin together hold 100 cards. The trash icon moves a card into Trash Bin for 30 days, and Restore puts it back.\n\n## Achievements\n\n24 Achievements are available to earn in Stats.\n\n## API\n\nOther plugins can retrieve biometric data from finish cards, change a card comment or score, and turn NeuroJack intensity control on or off. A plugin that wants live focus, relaxation, movement, bands, or headband heart rate can read directly from the Radio app itself.\n\n## Development\n\nVibe coded with Cursor/Grok Build (2026)\n\nDeveloped and tested with a Muse S (Gen 1) headband.\n\n",
+  "icon": "icon.png",
+  "screenshots": [
+    {
+      "file": "screenshot.jpg",
+      "caption": "The panel, the pop-out, and a finish card"
+    }
+  ],
+  "author": "stnfnk",
+  "main": "index.js",
+  "api": 11,
+  "minPlayhound": "2.3.4",
+  "category": "devices",
+  "keywords": [
+    "muse",
+    "eeg",
+    "heart",
+    "intensity",
+    "brainwaves",
+    "biometric",
+    "bci"
+  ],
+  "permissions": [
+    "heart",
+    "session",
+    "socket",
+    "player",
+    "library",
+    "playback"
+  ]
+}
